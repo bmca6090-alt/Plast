@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top left, #ff5f6d, #ffc371);
+  overflow: hidden;
+  position: relative;
+  flex-direction: column;
+}
+
+/* ---------- Text ---------- */
+h1 {
+  font-size: 72px; /* ضعف الحجم السابق */
+  color: #ff2d95;
+  text-shadow: 0 2px 10px rgba(255,45,149,0.5);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 44px; /* ضعف الحجم السابق */
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  padding: 20px 50px;
+  border: none;
+  border-radius: 20px;
+  font-size: 36px; /* ضعف الحجم السابق */
+  cursor: pointer;
+  margin: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+#yesBtn {
+  background: linear-gradient(145deg, #00c6ff, #0072ff);
+  color: white;
+  position: relative;
+}
+
+#noBtn {
+  background: linear-gradient(145deg, #ff416c, #ff4b2b);
+  color: white;
+  position: relative;
+  transition: top 0.1s ease, left 0.1s ease;
+}
+
+/* ---------- Floating Hearts ---------- */
+.heart {
+  position: fixed;
+  color: rgba(255,0,0,0.7);
+  animation: float 10s linear infinite;
+  font-size: 40px;
+  z-index: 1;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  50% { opacity: 1; transform: rotate(180deg); }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>Dear Radhia 💖</h1>
+<p>Will you be my valentine?</p>
+<div>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+let noMoves = false;
+
+// زر No يتحرك داخل حدود الشاشة فقط
+noBtn.addEventListener("click", () => {
+  if(!noMoves){
+    const rect = noBtn.getBoundingClientRect();
+    noBtn.style.position = "fixed";
+    noBtn.style.left = rect.left + "px";
+    noBtn.style.top = rect.top + "px";
+    noMoves = true;
+  }
+
+  const btnWidth = noBtn.offsetWidth;
+  const btnHeight = noBtn.offsetHeight;
+  const padding = 10;
+
+  const maxX = Math.max(window.innerWidth - btnWidth - padding, 0);
+  const maxY = Math.max(window.innerHeight - btnHeight - padding, 0);
+
+  let randomX = Math.random() * maxX;
+  let randomY = Math.random() * maxY;
+
+  if(randomX + btnWidth > window.innerWidth - padding) randomX = window.innerWidth - btnWidth - padding;
+  if(randomY + btnHeight > window.innerHeight - padding) randomY = window.innerHeight - btnHeight - padding;
+
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+});
+
+// زر Yes يعطي رسالة
+yesBtn.addEventListener("click", () => {
+  alert("Best decision ever 😌❤️");
+});
+
+// إنشاء قلوب متحركة في الخلفية
+for (let i = 0; i < 50; i++) {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 50 + 30) + "px"; // أكبر حجم
+  heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
